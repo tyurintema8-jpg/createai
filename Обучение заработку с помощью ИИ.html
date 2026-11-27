@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Обучение заработку с помощью ИИ</title>
+<meta name="description" content="Обучение работе с ИИ-моделями: с нуля до оформления своей первой услуги.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--panel:#15100c;--line:#34281e;--or:#ff6a00;--or2:#ff8a33;--text:#f7f2ec;--mute:#b3a79b;--err:#ffb4a8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font:400 17px/1.6 Onest,system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3{font-family:Unbounded,Onest,sans-serif;line-height:1.15}
+h2{font-size:clamp(26px,4.2vw,42px);font-weight:800;margin-bottom:36px}
+h3{font-size:18px;font-weight:600;line-height:1.3}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border:2px solid var(--or);border-radius:999px;background:var(--or);color:#000;font:700 16px Onest,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--or2);border-color:var(--or2)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--or)}
+.btn:disabled{opacity:.6;cursor:wait}
+header{position:sticky;top:0;z-index:5;background:#000;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{font:800 18px Unbounded,sans-serif;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:24px;font-size:15px}
+nav a{text-decoration:none;color:var(--mute)} nav a:hover{color:var(--or)}
+header .btn{min-height:44px;padding:8px 20px;font-size:15px}
+.hero{padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+h1{font-size:clamp(25px,7vw,34px);font-weight:800}
+@media(min-width:600px){h1{font-size:clamp(34px,4.1vw,50px)}}
+.lead{font-size:19px;color:var(--mute);max-width:34em;margin:24px 0 32px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+.picker{background:var(--or);color:#000;border-radius:32px 32px 32px 6px;padding:28px}
+.picker h2{font-size:21px;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:8px 16px;border:2px solid #000;border-radius:999px;background:transparent;color:#000;font:700 15px Onest,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:#000;color:var(--or)}
+.answer{background:#000;color:var(--text);border-radius:20px 20px 6px 20px;padding:20px;margin-top:20px;min-height:196px}
+.answer p{margin-top:8px;color:var(--mute);font-size:16px}
+.picker small{display:block;margin-top:14px;font-size:13px;font-weight:500}
+.benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.benefit{background:var(--panel);border-radius:24px;padding:28px}
+.benefit:first-child{background:var(--or);color:#000}
+.benefit p{margin-top:12px;color:var(--mute)} .benefit:first-child p{color:#000}
+.steps{list-style:none;counter-reset:s;max-width:760px}
+.steps li{counter-increment:s;position:relative;padding:0 0 32px 76px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-8px;width:48px;height:48px;border-radius:50%;border:2px solid var(--or);color:var(--or);display:grid;place-items:center;font:600 18px Unbounded,sans-serif}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:23px;top:46px;bottom:14px;width:2px;background:var(--line)}
+.steps p,.row p{color:var(--mute);margin-top:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:24px;align-items:center;border-top:1px solid var(--line);padding:24px 0}
+.row p{margin:0}
+.row .btn{min-height:44px;padding:8px 20px;font-size:15px}
+.faq{max-width:820px}
+details{background:var(--panel);border-radius:16px;margin-bottom:10px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 20px;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--or);font-size:24px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding:0 20px 20px;color:var(--mute)}
+[hidden]{display:none!important}
+.contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.contacts div{border-top:3px solid var(--or);padding-top:16px}
+.contacts p{color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--mute)}
+.sticky{display:none}
+@media(max-width:860px){
+ nav{display:none}
+ .hero .wrap,.benefits,.contacts{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap{gap:36px}
+ .row{grid-template-columns:minmax(0,1fr);gap:12px;justify-items:start}
+ section{padding:40px 0} .hero{padding:32px 0 40px}
+}
+@media(max-width:600px){
+ header .btn{display:none}
+ .actions .btn{width:100%}
+ .picker{padding:20px}
+ .sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#000;border-top:1px solid var(--line)}
+ .sticky .btn{width:100%}
+ .sticky.off{display:none}
+ footer{padding-bottom:110px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#top">ИИ-старт</a>
+<nav aria-label="Разделы"><a href="#benefits">Выгоды</a><a href="#steps">Этапы</a><a href="#services">Услуги</a><a href="#contacts">Контакты</a></nav>
+<a class="btn" href="https://t.me/+1xpTgC1ob_MzNjAy" target="_blank" rel="noopener">Перейти</a></div></header>
+<main id="top">
+<section class="hero"><div class="wrap"><div>
+<h1>Научись зарабатывать с&nbsp;помощью ИИ&nbsp;— даже с&nbsp;нуля</h1>
+<p class="lead">Осваиваешь ИИ-модели, делаешь практические работы и готовишь свою первую услугу.</p>
+<div class="actions"><a class="btn" href="https://t.me/+1xpTgC1ob_MzNjAy" target="_blank" rel="noopener">Перейти</a><a class="btn ghost" href="#services">Выбрать направление</a></div>
+<p class="note">Доступно новичкам. Доход не гарантирован: он зависит от твоей практики и спроса.</p></div>
+<div class="picker"><h2>Что тебе интереснее?</h2>
+<div class="chips" role="group" aria-label="Интерес">
+<button type="button" aria-pressed="true" data-t="Тексты с ИИ" data-d="Например, готовить описания товаров или черновики постов, а потом проверять и редактировать их.">Писать</button>
+<button type="button" aria-pressed="false" data-t="Изображения с ИИ" data-d="Например, создавать обложки и картинки для соцсетей под задачу заказчика.">Рисовать</button>
+<button type="button" aria-pressed="false" data-t="Видео с ИИ" data-d="Например, собирать короткие ролики с субтитрами и озвучкой.">Снимать</button>
+<button type="button" aria-pressed="false" data-t="Боты и автоматизация" data-d="Например, настраивать простого бота, который отвечает на частые вопросы.">Настраивать</button></div>
+<div class="answer" aria-live="polite"><h3 id="pt">Тексты с ИИ</h3><p id="pd">Например, готовить описания товаров или черновики постов, а потом проверять и редактировать их.</p></div>
+<small>Это примеры услуг, а не обещание заказов.</small></div></div></section>
+<section id="benefits"><div class="wrap"><h2>Три причины начать</h2><div class="benefits"><article class="benefit"><h3>Доступно каждому</h3><p>Начать можно без опыта и без программирования. Объясняем простым языком и идём от самых базовых действий.</p></article><article class="benefit"><h3>Навыки для заработка</h3><p>Разбираем не только как пользоваться ИИ, но и как превратить умение в услугу: что предложить, как показать работу и обсудить заказ.</p></article><article class="benefit"><h3>Честно и безопасно</h3><p>Не обещаем лёгких денег. Учим проверять ответы ИИ, соблюдать авторские права и распознавать мошеннические «заказы».</p></article></div></div></section>
+<section id="steps"><div class="wrap"><h2>Как проходит обучение</h2><ol class="steps"><li><h3>Переход в Telegram</h3><p>Нажимаешь «Перейти», присоединяешься и задаёшь вопросы.</p></li><li><h3>Знакомство</h3><p>Выясняем, что тебе интересно и что ты уже умеешь, и подбираем направление.</p></li><li><h3>База по ИИ</h3><p>Учишься ставить задачи моделям, уточнять запросы и проверять результат.</p></li><li><h3>Практика</h3><p>Выполняешь учебные задания по выбранному направлению.</p></li><li><h3>Портфолио</h3><p>Отбираешь лучшие учебные работы и оформляешь их так, чтобы показать заказчику.</p></li><li><h3>Первое предложение услуги</h3><p>Формулируешь, что и кому предлагаешь.</p></li></ol></div></section>
+<section id="services"><div class="wrap"><h2>Услуги обучения</h2><div class="row"><h3>Старт в ИИ с нуля</h3><p>Как работают ИИ-модели, как писать запросы и где модели ошибаются.</p><a class="btn ghost" href="https://t.me/+1xpTgC1ob_MzNjAy" target="_blank" rel="noopener" aria-label="Перейти в Telegram: Старт в ИИ с нуля">Перейти</a></div><div class="row"><h3>Тексты с ИИ</h3><p>Посты, описания товаров и сценарии с проверкой фактов и редактурой.</p><a class="btn ghost" href="https://t.me/+1xpTgC1ob_MzNjAy" target="_blank" rel="noopener" aria-label="Перейти в Telegram: Тексты с ИИ">Перейти</a></div><div class="row"><h3>Изображения с ИИ</h3><p>Обложки, иллюстрации и визуалы для соцсетей.</p><a class="btn ghost" href="https://t.me/+1xpTgC1ob_MzNjAy" target="_blank" rel="noopener" aria-label="Перейти в Telegram: Изображения с ИИ">Перейти</a></div><div class="row"><h3>Видео с ИИ</h3><p>Сценарий, озвучка, субтитры и монтаж коротких роликов.</p><a class="btn ghost" href="https://t.me/+1xpTgC1ob_MzNjAy" target="_blank" rel="noopener" aria-label="Перейти в Telegram: Видео с ИИ">Перейти</a></div><div class="row"><h3>Боты и автоматизация</h3><p>Простые чат-боты и сценарии для рутинных задач без сложного кода.</p><a class="btn ghost" href="https://t.me/+1xpTgC1ob_MzNjAy" target="_blank" rel="noopener" aria-label="Перейти в Telegram: Боты и автоматизация">Перейти</a></div><div class="row"><h3>Портфолио и первые заказы</h3><p>Оформление работ, описание услуги, переписка с заказчиком и безопасность сделок.</p><a class="btn ghost" href="https://t.me/+1xpTgC1ob_MzNjAy" target="_blank" rel="noopener" aria-label="Перейти в Telegram: Портфолио и первые заказы">Перейти</a></div></div></section>
+<section id="contacts"><div class="wrap"><h2>Контакты</h2><div class="contacts">
+<div><h3>Email</h3><p><a href="mailto:afnasevdemid@gmail.com">afnasevdemid@gmail.com</a></p></div></div></div></section>
+</main>
+<footer><div class="wrap"><p>ИИ-старт. Обучение не гарантирует получение дохода.</p></div></footer>
+<div class="sticky" id="sticky"><a class="btn" href="https://t.me/+1xpTgC1ob_MzNjAy" target="_blank" rel="noopener">Перейти</a></div>
+<script>
+const $ = id => document.getElementById(id);
+document.querySelectorAll(".chips button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".chips button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("pt").textContent = b.dataset.t; $("pd").textContent = b.dataset.d;
+});
+if ("IntersectionObserver" in window) new IntersectionObserver(([x]) => $("sticky").classList.toggle("off", x.isIntersecting)).observe(document.querySelector(".hero .actions"));
+</script>
+</body>
+</html>
